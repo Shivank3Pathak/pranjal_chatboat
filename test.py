@@ -9,7 +9,7 @@ URL = "http://127.0.0.1:8000/voice-entry"
 user_id = "test_user_1"
 
 # 🎤 Audio file path
-file_path = "Example.mp3"
+file_path = "/Users/cowsatva/Downloads/Example.mp3"
 
 # ⏱️ Start timer
 start_time = time.time()

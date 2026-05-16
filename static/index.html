@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GauSatv Voice Entry</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">GauSatv</p>
+          <h1>Gaushala Voice Entry</h1>
+        </div>
+        <div class="status-group">
+          <span class="status-pill" id="apiStatus">Checking API</span>
+          <span class="status-pill" id="serverStatus">Ready</span>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article>
+          <span>Total cows</span>
+          <strong id="cowCount">0</strong>
+        </article>
+        <article>
+          <span>Saved entries</span>
+          <strong id="entryCount">0</strong>
+        </article>
+        <article>
+          <span>Today milk</span>
+          <strong id="todayMilk">0 L</strong>
+        </article>
+      </section>
+
+      <section class="workbench">
+        <aside class="panel cow-panel">
+          <div class="panel-heading">
+            <h2>Gaushala Cows</h2>
+            <button class="icon-button" id="addCowButton" type="button" title="Focus add cow">+</button>
+          </div>
+          <div class="cow-list" id="cowList"></div>
+          <div class="add-row cow-add-row">
+            <input id="newCowInput" type="text" placeholder="Name, e.g. Kamdhenu">
+            <input id="newCowTagInput" type="text" placeholder="Tag, e.g. KAM-2">
+            <input id="newCowLabelInput" type="text" placeholder="Label, e.g. Kamdhenu 2">
+            <button id="saveCowButton" type="button">Add</button>
+          </div>
+        </aside>
+
+        <section class="panel recorder-panel">
+          <div class="recorder">
+            <button class="record-button" id="recordButton" type="button" title="Record voice">
+              <span id="recordIcon">●</span>
+            </button>
+            <div class="record-copy">
+              <h2>Voice capture</h2>
+              <p>Speak naturally: Aaj Kamdhenu 2 ne paanch liter doodh diya.</p>
+              <div class="example-strip">
+                <span>Hindi</span>
+                <span>Hinglish</span>
+                <span>English</span>
+                <span>Gujarati</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="file-fallback">
+            <label for="audioFileInput">Audio file fallback</label>
+            <input id="audioFileInput" type="file" accept="audio/*">
+          </div>
+
+          <div class="actions">
+            <button id="sendButton" type="button" disabled>Parse Voice</button>
+            <button id="playButton" type="button" disabled>Play Response</button>
+          </div>
+        </section>
+
+        <section class="panel entry-panel">
+          <div class="panel-heading">
+            <h2>Parsed Entry</h2>
+            <span id="decisionBadge" class="badge">No response</span>
+          </div>
+          <div class="entry-form">
+            <label>
+              Cow
+              <select id="cowSelect"></select>
+            </label>
+            <label>
+              Milk quantity
+              <input id="quantityInput" type="number" min="0" step="0.1" placeholder="Liters">
+            </label>
+            <label>
+              Shift
+              <select id="shiftInput">
+                <option value="morning">Morning</option>
+                <option value="evening">Evening</option>
+              </select>
+            </label>
+            <label>
+              Date
+              <input id="dateInput" type="date">
+            </label>
+            <label>
+              Worker
+              <input id="workerInput" type="text" placeholder="Worker name">
+            </label>
+          </div>
+          <div class="actions">
+            <button id="confirmSaveButton" type="button" disabled>Confirm & Save</button>
+          </div>
+        </section>
+
+        <section class="panel response-panel">
+          <div class="panel-heading">
+            <h2>Response</h2>
+            <span id="savedBadge" class="badge">Not saved</span>
+          </div>
+          <dl class="result-grid">
+            <div>
+              <dt>Transcript</dt>
+              <dd id="transcriptValue">-</dd>
+            </div>
+            <div>
+              <dt>Language</dt>
+              <dd id="languageValue">-</dd>
+            </div>
+            <div>
+              <dt>Cow</dt>
+              <dd id="cowValue">-</dd>
+            </div>
+            <div>
+              <dt>Quantity</dt>
+              <dd id="quantityValue">-</dd>
+            </div>
+          </dl>
+          <audio id="responseAudio" controls></audio>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-heading">
+            <h2>Saved Entries</h2>
+            <button id="refreshButton" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Cow</th>
+                  <th>Shift</th>
+                  <th>Qty</th>
+                  <th>Worker</th>
+                  <th>Transcript</th>
+                </tr>
+              </thead>
+              <tbody id="entriesBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel debug-panel">
+          <div class="panel-heading">
+            <h2>Raw JSON</h2>
+          </div>
+          <pre id="rawJson">{}</pre>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="confirmDialog">
+      <form method="dialog" class="confirm-card">
+        <h2>Save entry?</h2>
+        <p id="confirmText">-</p>
+        <div class="dialog-actions">
+          <button id="cancelDialogButton" value="cancel" type="submit">Cancel</button>
+          <button id="saveDialogButton" value="save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

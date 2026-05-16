@@ -1,2 +1,7 @@
 .env
 __pycache__/**/*
+response.mp3
+data/entries.json
+data/cows.json
+data/daily_status.json
+data/*.tmp
